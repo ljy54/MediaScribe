@@ -1,0 +1,38 @@
+# <./backend\requirements.txt>
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+
+sqlmodel==0.0.42
+alembic>=1.14,<2
+PyMySQL[rsa]>=1.1,<2
+redis>=5,<7
+pydantic-settings==2.3.1
+argon2-cffi>=23.1,<26
+PyJWT>=2.10,<3
+python-multipart==0.0.9
+
+# speech-to-text
+faster-whisper==1.1.1
+# 1.1.1 passes av.open(metadata_errors=...), which newer PyAV removed.
+av==16.0.1
+requests  # Imported by faster-whisper 1.1.1 at runtime
+
+# OpenAI-compatible model client
+httpx>=0.27,<1
+edge-tts==7.3.1
+
+# Background scheduling
+apscheduler~=3.10
+sentry-sdk>=2,<3
+
+sqlalchemy>=2.0,<3
+
+tzdata; sys_platform == 'win32'
+
+# Language detection
+langdetect==1.0.9
+
+# Speaker diarization (local, CPU). ONNX/int8 — no PyTorch, and it reuses the
+# onnxruntime that faster-whisper already pulls in.
+sherpa-onnx==1.13.6
+numpy

@@ -1,0 +1,17 @@
+{
+  "name": "meetscribe",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "setup": "node scripts/dev.mjs setup",
+    "migrate": "node scripts/dev.mjs migrate",
+    "dev": "node scripts/dev.mjs prepare && concurrently --names \"backend,worker,frontend\" --prefix-colors \"blue,yellow,green\" --kill-others \"node scripts/dev.mjs backend --prepared\" \"node scripts/dev.mjs worker --prepared\" \"pnpm dev:frontend\"",
+    "dev:backend": "node scripts/dev.mjs backend",
+    "dev:worker": "node scripts/dev.mjs worker",
+    "dev:frontend": "pnpm -C frontend dev",
+    "build": "pnpm -C frontend build"
+  },
+  "dependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

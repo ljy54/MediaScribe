@@ -1,0 +1,110 @@
+.info-guide {
+	box-sizing: border-box;
+	width: min(580px, calc(100% - 24px));
+	max-width: none;
+	max-height: min(720px, calc(100dvh - 24px));
+	padding: 0;
+	border: 1px solid var(--guide-border);
+	border-radius: 14px;
+	box-shadow: 0 16px 48px rgb(0 0 0 / 28%);
+	background: var(--guide-surface);
+	color: var(--guide-text);
+	text-align: start;
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+.info-guide::backdrop {
+	background: rgb(0 0 0 / 45%);
+}
+
+.info-guide-layout {
+	display: flex;
+	flex-direction: column;
+	max-height: min(718px, calc(100dvh - 26px));
+}
+
+.info-guide-header,
+.info-guide-content,
+.info-guide-footer {
+	padding-inline: clamp(14px, 4vw, 24px);
+}
+
+.info-guide-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding-block: 12px;
+	border-bottom: 1px solid var(--guide-border);
+}
+
+.info-guide-header h2 {
+	margin: 0;
+	padding-inline-start: 10px;
+	border-inline-start: 3px solid var(--guide-accent);
+	font-size: 18px;
+	line-height: 1.35;
+	font-weight: 650;
+}
+
+.info-guide-close {
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--guide-muted);
+	cursor: pointer;
+}
+
+.info-guide-close:hover,
+.info-guide-section summary:hover {
+	background: var(--guide-highlight);
+}
+
+.info-guide-content {
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-block: 12px;
+}
+
+.info-guide-intro {
+	margin: 0 0 10px;
+	color: var(--guide-muted);
+}
+
+.info-guide-section {
+	border-block-start: 1px solid var(--guide-border);
+}
+
+.info-guide-section summary {
+	padding: 10px 6px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.info-guide-section summary::marker {
+	color: var(--guide-muted);
+}
+
+.info-guide-section p {
+	margin: 0;
+	padding: 0 6px 12px 22px;
+}
+
+.info-guide-footer {
+	padding-block: 10px;
+	border-top: 1px solid var(--guide-border);
+	font-size: 13px;
+}
+
+.info-guide-footer a {
+	color: var(--guide-muted);
+	text-underline-offset: 3px;
+}

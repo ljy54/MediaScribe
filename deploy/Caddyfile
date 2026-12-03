@@ -1,0 +1,6 @@
+{$MEDIASCRIBE_DOMAIN} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy frontend:80 {
+		flush_interval -1
+	}
+}

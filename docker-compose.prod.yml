@@ -1,0 +1,72 @@
+# Combine with docker-compose.yml and a dedicated production environment file.
+services:
+  backend:
+    env_file: !override
+      - ${MEDIASCRIBE_ENV_FILE:-.env.production}
+    environment:
+      APP_ENV: production
+      FRONTEND_ORIGIN: https://${MEDIASCRIBE_DOMAIN:?Set MEDIASCRIBE_DOMAIN}
+      AUTH_SIGNING_KEY: ${AUTH_SIGNING_KEY:?Set AUTH_SIGNING_KEY}
+      LOG_JSON: "true"
+      DIARIZATION_MODEL_DIR: /app/data/models
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "5"
+
+  worker:
+    env_file: !override
+      - ${MEDIASCRIBE_ENV_FILE:-.env.production}
+    environment:
+      APP_ENV: production
+      FRONTEND_ORIGIN: https://${MEDIASCRIBE_DOMAIN:?Set MEDIASCRIBE_DOMAIN}
+      AUTH_SIGNING_KEY: ${AUTH_SIGNING_KEY:?Set AUTH_SIGNING_KEY}
+      LOG_JSON: "true"
+      DIARIZATION_MODEL_DIR: /app/data/models
+    logging: *logging
+
+  redis:
+    logging: *logging
+
+  frontend:
+    build:
+      args:
+        VITE_API_BASE_URL: ""
+    ports: !reset []
+    environment:
+      MS_GATEWAY_SCHEME: https
+      MS_GATEWAY_TRUSTED_PROXY: ${MEDIASCRIBE_PROXY_CIDR:-172.31.240.0/28}
+    networks:
+      - default
+      - edge
+    logging: *logging
+
+  caddy:
+    image: caddy:2.10-alpine
+    environment:
+      MEDIASCRIBE_DOMAIN: ${MEDIASCRIBE_DOMAIN:?Set MEDIASCRIBE_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      frontend:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - edge
+    logging: *logging
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: ${MEDIASCRIBE_PROXY_CIDR:-172.31.240.0/28}
+
+volumes:
+  caddy-data: {}
+  caddy-config: {}

@@ -1,0 +1,407 @@
+body {
+	font-family: 'Inter Variable', 'Inter', sans-serif;
+	font-weight: 380;
+	font-feature-settings:
+		'ss01' on,
+		'ss02' on,
+		'ss03' on;
+	/* General reset and body styles */
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Native UI colours ──────────────────────────────────────────────────────
+ * `color-scheme` is what makes the browser render scrollbars, text-selection
+ * handles, spinners and form controls dark. Without it they stay light in dark
+ * mode no matter what the app's own colours are. ThemeContext sets data-theme
+ * on <html>, and the media query covers the first paint before it does.
+ */
+:root {
+	color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		color-scheme: dark;
+	}
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+/* Explicit scrollbar colours so dark mode stays dark+grey rather than picking
+ * up a light track. Firefox uses scrollbar-color; WebKit needs the pseudos. */
+:root[data-theme='dark'] {
+	scrollbar-color: #3a4149 #181a1d;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-track {
+	background: #181a1d;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb {
+	background: #3a4149;
+	border-radius: 5px;
+	border: 2px solid #181a1d;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+	background: #4a525c;
+}
+
+:root[data-theme='dark'] ::-webkit-scrollbar-corner {
+	background: #181a1d;
+}
+
+/* Additional global styles can go here */
+
+/* ── Summary title ───────────────────────────────────────────────────────── */
+
+.summary-title {
+	font-family: 'Lora Variable', 'Lora', Georgia, serif;
+	font-size: 1.4em;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+/* ── Markdown content rendering ─────────────────────────────────────────── */
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+	font-family: inherit;
+	line-height: 1.25;
+}
+
+/* Headings are dimmed through their text colour, not `opacity`: opacity
+ * fades colour emoji too, and Recap summaries lead every header with one. */
+
+/* Top-level heading (## Title) */
+.markdown-content h2 {
+	font-size: 1.15em;
+	font-weight: 650;
+	letter-spacing: 0.01em;
+	margin: 1.8em 0 0.5em;
+	text-transform: uppercase;
+	color: color-mix(in srgb, currentColor 90%, transparent);
+}
+
+/* Section headings (### Topic) */
+.markdown-content h3 {
+	font-size: 1.05em;
+	font-weight: 550;
+	letter-spacing: 0.01em;
+	margin: 1.8em 0 0.5em;
+	text-transform: uppercase;
+	color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+/* Subtitle / context line (#### Project — Team) */
+.markdown-content h4 {
+	font-size: 0.88em;
+	font-weight: 500;
+	margin: 0.2em 0 0.8em;
+	color: color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.markdown-content p {
+	margin: 0 0 0.65em;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+	margin: 0.2em 0 0.65em;
+	padding-left: 1.4em;
+}
+
+.markdown-content li {
+	margin-bottom: 0.3em;
+}
+
+.markdown-content li p {
+	margin: 0;
+}
+
+/* Tables */
+.markdown-content table {
+	border-collapse: collapse;
+	width: 100%;
+	margin: 0.6em 0 0.9em;
+	font-size: 0.92em;
+}
+
+.markdown-content th,
+.markdown-content td {
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	padding: 5px 10px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.markdown-content th {
+	font-weight: 600;
+	background: rgba(0, 0, 0, 0.04);
+}
+
+/* Blockquote (TL;DR / Bottom line) */
+.markdown-content blockquote {
+	border-left: 3px solid #969ca8;
+	margin: 0.5em 0 0.8em;
+	padding: 8px 14px;
+	background: rgba(91, 116, 142, 0.06);
+	border-radius: 0 6px 6px 0;
+}
+
+.markdown-content blockquote p {
+	margin: 0;
+}
+
+.markdown-content hr {
+	border: none;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+	margin: 12px 0;
+}
+
+/* Inline code */
+.markdown-content code {
+	font-family: 'JetBrains Mono', 'Fira Code', 'Menlo', monospace;
+	font-size: 0.82em;
+	background: rgba(0, 0, 0, 0.06);
+	border-radius: 4px;
+	padding: 1px 5px;
+	letter-spacing: -0.01em;
+}
+
+/* Code blocks */
+.markdown-content pre {
+	background: rgba(0, 0, 0, 0.05);
+	border-radius: 8px;
+	padding: 12px 16px;
+	overflow-x: auto;
+	margin: 0.5em 0 0.9em;
+}
+
+.markdown-content pre code {
+	background: none;
+	padding: 0;
+	font-size: 0.85em;
+	border-radius: 0;
+}
+
+/* Bold — slightly tighter tracking for Inter */
+.markdown-content strong {
+	font-weight: 550;
+	letter-spacing: -0.01em;
+}
+
+/* Italic */
+.markdown-content em {
+	font-style: italic;
+	opacity: 0.85;
+}
+
+/* ── Dark mode markdown overrides ───────────────────────────────────────── */
+
+[data-theme='dark'] .markdown-content th,
+[data-theme='dark'] .markdown-content td {
+	border-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='dark'] .markdown-content th {
+	background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='dark'] .markdown-content blockquote {
+	border-left-color: #6093e0;
+	background: rgba(31, 111, 235, 0.07);
+}
+
+[data-theme='dark'] .markdown-content hr {
+	border-top-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='dark'] .markdown-content code {
+	background: rgba(74, 186, 241, 0.082);
+	color: #63b6ff;
+}
+
+[data-theme='dark'] .markdown-content pre {
+	background: #0d1117;
+	border: 1px solid #2d333b;
+}
+
+[data-theme='dark'] .markdown-content pre code {
+	color: #adbac7;
+}
+
+/* ── Recording page animations ─────────────────────────────────────────── */
+
+@keyframes pausedPulse {
+	0%,
+	100% {
+		opacity: 0.5;
+	}
+
+	50% {
+		opacity: 1;
+	}
+}
+
+.paused-label {
+	animation: pausedPulse 2s ease-in-out infinite;
+}
+
+@keyframes spinnerRotate {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.spinner {
+	animation: spinnerRotate 0.8s linear infinite;
+	transform-origin: 50% 50%;
+}
+
+/* Keep the motion cue without it being a fast rotation. */
+@media (prefers-reduced-motion: reduce) {
+	.spinner {
+		animation-duration: 2.5s;
+	}
+}
+
+/* ── The record page's header ────────────────────────────────── */
+
+/*
+ * A grid, not flex, and the reason is the centred title.
+ *
+ * Centring it with flex means two `flex: 1` spacers either side, which share
+ * the row evenly whatever is in them — so the switches, which need ~210px,
+ * were handed half the row and wrapped their own theme toggle onto another
+ * line. `1fr auto 1fr` centres the middle column just as well, and a grid
+ * `1fr` will not shrink a column below its content.
+ *
+ * Below 760px there is no room for all three side by side, and the reason is
+ * the centring itself: equal outer columns mean the empty gutter on the left
+ * has to match the switches on the right, so ~490px of content needs ~713px
+ * of row. Measured, not guessed — 720px still wrapped.
+ *
+ * So under that, the title moves to a row of its own *under* the buttons and
+ * is centred there. Placement is explicit rather than by source order,
+ * because the title comes second in the markup and has to be last on screen.
+ *
+ * The dial that appears while the device is working is another ~150px on the
+ * right, which can push the title onto a second row on a mid-sized window
+ * while it is up. That is a graceful wrap of a transient thing, and chasing
+ * it would mean sizing the header for a badge that is usually absent.
+ *
+ * All of it lives here rather than inline: the override is a media query, and
+ * an inline `flex`/`grid-column` would beat it.
+ */
+.app-header {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	column-gap: 8px;
+	row-gap: 6px;
+}
+
+.app-header-info {
+	display: flex;
+	justify-content: flex-start;
+}
+
+.app-header-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+@media (max-width: 760px) {
+	.app-header {
+		grid-template-columns: auto 1fr;
+	}
+
+	.app-header-info {
+		grid-row: 1;
+		grid-column: 1;
+	}
+
+	.app-header-actions {
+		grid-row: 1;
+		grid-column: 2;
+	}
+
+	.app-header-title {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		text-align: center;
+	}
+}
+
+/* ── Menus that hang off a button ──────────────────────────────────────── */
+
+/*
+ * A 320px panel anchored to a button needs 320px to the side of that button,
+ * and a phone has not got it: right-aligning to the anchor sent every one of
+ * these off the left edge of the screen, by as much as 260px. So below tablet
+ * width they stop being anchored and become a sheet pinned to the viewport,
+ * which cannot overflow whatever the button underneath is doing.
+ *
+ * Position and width live here rather than inline because a media query
+ * cannot be written in a style attribute, and inline styles would win.
+ */
+.anchored-menu {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 4px;
+	width: min(320px, calc(100vw - 32px));
+	z-index: 1000;
+}
+
+@media (max-width: 700px) {
+	.anchored-menu {
+		position: fixed;
+		/* top right bottom left */
+		inset: auto 12px 12px 12px;
+		width: auto;
+		max-height: 75vh;
+		overflow-y: auto;
+	}
+}
+
+@media (max-width: 640px) {
+	.page-container {
+		padding-left: 10px !important;
+		padding-right: 10px !important;
+	}
+	.history-edit-delete {
+		display: none !important;
+	}
+	.history-fav-tags {
+		visibility: visible !important;
+	}
+	.history-tag-icon-btn,
+	.history-fav-btn {
+		visibility: visible !important;
+	}
+}

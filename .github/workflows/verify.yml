@@ -1,0 +1,64 @@
+name: Verify MediaScribe
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: mediascribe-ci
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements-dev.txt
+      - name: Enable trigger creation for CI migration accounts
+        run: >-
+          docker exec --env MYSQL_PWD "${{ job.services.mysql.id }}"
+          mysql -uroot -e 'SET GLOBAL log_bin_trust_function_creators = ON'
+        env:
+          MYSQL_PWD: mediascribe-ci
+      - run: python -m pytest
+        env:
+          MEDIASCRIBE_REQUIRE_MYSQL_TESTS: '1'
+          MEDIASCRIBE_TEST_MYSQL_URL: mysql+pymysql://root:mediascribe-ci@127.0.0.1:${{ job.services.mysql.ports[3306] }}/mysql
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build

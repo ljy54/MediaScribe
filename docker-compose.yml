@@ -1,0 +1,78 @@
+x-runtime: &runtime
+  build: ./backend
+  env_file:
+    - .env
+  environment:
+    DATA_DIR: /app/data
+    REDIS_URL: redis://redis:6379/0
+    FORWARDED_ALLOW_IPS: '*'
+  volumes:
+    - ${MEDIASCRIBE_DATA_DIR:-./data}:/app/data
+    - whisper-cache:/root/.cache/huggingface
+  extra_hosts:
+    - host.docker.internal:host-gateway
+  restart: unless-stopped
+  stop_grace_period: 1m
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+
+  backend:
+    <<: *runtime
+    depends_on:
+      redis:
+        condition: service_healthy
+    mem_limit: 2g
+    memswap_limit: 3g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=5).close()"]
+      interval: 15s
+      timeout: 8s
+      retries: 4
+      start_period: 180s
+
+  worker:
+    <<: *runtime
+    command: ["worker"]
+    mem_limit: 3g
+    memswap_limit: 4g
+    depends_on:
+      backend:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
+        VITE_PARAKEET_MODEL_BASE: ${VITE_PARAKEET_MODEL_BASE:-}
+        VITE_PARAKEET_ENCODER_DATA: ${VITE_PARAKEET_ENCODER_DATA:-0}
+        VITE_SUMMARY_MODEL_BASE: ${VITE_SUMMARY_MODEL_BASE:-}
+        VITE_ORT_WASM_BASE: ${VITE_ORT_WASM_BASE:-}
+        VITE_ICP_BEIAN: ${VITE_ICP_BEIAN:-}
+    environment:
+      MS_GATEWAY_MAX_BODY_BYTES: ${GATEWAY_MAX_BODY_BYTES:-2149580800}
+      MS_GATEWAY_TIMEOUT_SECONDS: ${GATEWAY_TIMEOUT_SECONDS:-600}
+      MS_GATEWAY_REQUEST_RATE: ${GATEWAY_REQUEST_RATE:-20r/s}
+    ports:
+      - "127.0.0.1:${MEDIASCRIBE_PORT:-4132}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  whisper-cache: {}
+  redis-data: {}

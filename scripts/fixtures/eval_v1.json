@@ -1,0 +1,266 @@
+{
+  "version": "v1",
+  "description": "MediaScribe P3 Evaluation Set v1: 10 meetings, 120 sentences with domain glossaries and reference translations.",
+  "meetings": [
+    {
+      "id": "m01",
+      "title": "MediaScribe Architecture Review",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Review of MediaScribe worker pipeline, speaker diarization, and subtitle segmentation.",
+      "glossary": [
+        {"source_term": "说话人分离", "target_term": "speaker diarization", "priority": 200},
+        {"source_term": "词级时间戳", "target_term": "word-level timestamps", "priority": 180},
+        {"source_term": "术语库", "target_term": "glossary", "priority": 150}
+      ],
+      "sentences": [
+        {"source": "大家好，今天我们评审音视频工作台的整体架构。", "reference": "Hello everyone, today we are reviewing the overall architecture of the media workbench."},
+        {"source": "上传媒体文件后，任务会先进入格式探测与音轨抽取阶段。", "reference": "After uploading a media file, the job first enters format probing and audio extraction."},
+        {"source": "语音识别模块需要输出准确的词级时间戳。", "reference": "The ASR module needs to output accurate word-level timestamps."},
+        {"source": "随后系统执行本地说话人分离，为每个片段标注发言人。", "reference": "Next, the system runs local speaker diarization to label each segment."},
+        {"source": "说话人分离的结果不得破坏原有的分句边界。", "reference": "The results of speaker diarization must not break existing sentence boundaries."},
+        {"source": "两级切分先根据标点和停顿规则分割长句。", "reference": "Two-level segmentation first splits long sentences by punctuation and pause rules."},
+        {"source": "单条字幕的长度限制在两行以内。", "reference": "Each subtitle cue is constrained to at most two lines."},
+        {"source": "所有编辑操作都会保留历史快照并支持撤销。", "reference": "All edit actions keep revision snapshots and support undo."},
+        {"source": "在翻译阶段，系统会自动匹配项目关联的术语库。", "reference": "During translation, the system automatically matches the project's linked glossary."},
+        {"source": "命中词条会作为强制译法注入提示词中。", "reference": "Matched terms are injected into the prompt as mandatory translations."},
+        {"source": "如果模型返回的 JSON 格式非法，系统最多重试两次。", "reference": "If the model returns invalid JSON, the system retries up to two times."},
+        {"source": "最后导出中心会生成双语字幕并保留七天。", "reference": "Finally, the export center generates bilingual subtitles and retains them for seven days."}
+      ]
+    },
+    {
+      "id": "m02",
+      "title": "Cloud Infrastructure & Redis Queue Sync",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Redis Streams consumer groups, lease heartbeat, and PostgreSQL migration readiness.",
+      "glossary": [
+        {"source_term": "消费组", "target_term": "consumer group", "priority": 200},
+        {"source_term": "租约续期", "target_term": "lease renewal", "priority": 180},
+        {"source_term": "幂等键", "target_term": "idempotency key", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "本周基础设施团队重点排查了队列消费延迟问题。", "reference": "This week the infrastructure team focused on investigating queue consumption latency."},
+        {"source": "我们使用消费组在多个工作进程之间分发任务。", "reference": "We use a consumer group to dispatch jobs across multiple worker processes."},
+        {"source": "每个任务在提交时都会生成唯一的幂等键。", "reference": "Each job generates a unique idempotency key upon submission."},
+        {"source": "重复提交相同资产与参数时会直接复用已有任务。", "reference": "Duplicate submissions with the same asset and options reuse the existing job."},
+        {"source": "工作进程执行长任务期间必须定期完成租约续期。", "reference": "Workers must perform periodic lease renewal while executing long jobs."},
+        {"source": "一旦心跳超时，系统会回收任务并重新入队。", "reference": "Once the heartbeat times out, the system reclaims the job and re-queues it."},
+        {"source": "数据库迁移全部通过版本链进行管理。", "reference": "All database migrations are managed through a version chain."},
+        {"source": "生产环境建议启用连接池并开启定期备份。", "reference": "Production environments should enable connection pooling and scheduled backups."},
+        {"source": "日志中统一携带链路追踪标识以便排查故障。", "reference": "Logs consistently carry trace IDs to facilitate troubleshooting."},
+        {"source": "当磁盘使用率超过百分之八十时触发清理告警。", "reference": "A cleanup alert triggers when disk utilization exceeds eighty percent."},
+        {"source": "健康检查接口会同时探测数据库和缓存连通性。", "reference": "The readiness endpoint probes both database and cache connectivity."},
+        {"source": "下周我们将进行十并发提交压力测试。", "reference": "Next week we will run a ten-concurrency submission load test."}
+      ]
+    },
+    {
+      "id": "m03",
+      "title": "Product Localization & Bilingual Subtitles",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Aligning bilingual SRT/VTT/ASS output styles and glossary QA standards.",
+      "glossary": [
+        {"source_term": "双语字幕", "target_term": "bilingual subtitles", "priority": 200},
+        {"source_term": "术语一致率", "target_term": "glossary consistency rate", "priority": 190},
+        {"source_term": "时间轴吸附", "target_term": "timeline snapping", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "海外发行团队反馈双语字幕的可读性非常重要。", "reference": "The international release team noted that readability of bilingual subtitles is critical."},
+        {"source": "中文字幕每行不应超过二十个汉字。", "reference": "Chinese subtitles should not exceed twenty characters per line."},
+        {"source": "英文字幕每行应控制在四十二个字符以内。", "reference": "English subtitles should be kept within forty-two characters per line."},
+        {"source": "经过时间轴吸附后，字幕边界误差显著降低。", "reference": "After timeline snapping, subtitle boundary errors dropped significantly."},
+        {"source": "我们要求核心项目的术语一致率不低于百分之九十五。", "reference": "We require a glossary consistency rate of at least ninety-five percent for core projects."},
+        {"source": "导出格式必须同时覆盖通用网页字幕和桌面播放器样式。", "reference": "Export formats must cover both web captions and desktop player styles."},
+        {"source": "如果句子存在时长溢出，编辑器会标出黄色提示。", "reference": "If a cue has duration overflow, the editor highlights it with an amber badge."},
+        {"source": "译员可以在详情页直接微调译文并保存版本。", "reference": "Translators can directly fine-tune translations on the detail page and save versions."},
+        {"source": "所有导出的双语字幕文件保留七天后自动清理。", "reference": "All exported bilingual subtitles are automatically purged after seven days."},
+        {"source": "下个迭代我们将补充更多小语种模板。", "reference": "In the next iteration we will add templates for more languages."},
+        {"source": "请测试团队使用真实培训视频验证播放效果。", "reference": "Please have QA verify playback using real training videos."},
+        {"source": "如果没有其他问题，本次本地化评审到此结束。", "reference": "If there are no further questions, this localization review is concluded."}
+      ]
+    },
+    {
+      "id": "m04",
+      "title": "AI Model & RAG Knowledge Base Planning",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Planning vector chunking, hybrid retrieval, and citation grounding for meetings.",
+      "glossary": [
+        {"source_term": "知识库", "target_term": "knowledge base", "priority": 200},
+        {"source_term": "向量检索", "target_term": "vector retrieval", "priority": 180},
+        {"source_term": "行动项", "target_term": "action items", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "今天我们来规划下一阶段的会议知识库方案。", "reference": "Today we are planning the next phase of the meeting knowledge base."},
+        {"source": "系统会将分段转写合并为两百到四百字的文本块。", "reference": "The system merges transcript segments into two-hundred to four-hundred character chunks."},
+        {"source": "每个文本块都保留会议标题和起止时间戳元数据。", "reference": "Each chunk retains the meeting title and start/end timestamp metadata."},
+        {"source": "检索阶段采用向量检索与关键词召回相结合的策略。", "reference": "The retrieval stage combines vector retrieval with keyword recall."},
+        {"source": "问答结果必须给出明确引用，并支持点击跳转到原句。", "reference": "QA answers must provide explicit citations and support jumping to the original cue."},
+        {"source": "当知识库中没有依据时，模型应当明确拒答。", "reference": "When the knowledge base lacks evidence, the model should explicitly decline to answer."},
+        {"source": "纪要模块需要自动抽取负责人和截止时间作为行动项。", "reference": "The summary module extracts assignees and due dates as action items."},
+        {"source": "所有涉及写入行动项的操作都要弹窗二次确认。", "reference": "All operations that write action items must prompt for confirmation."},
+        {"source": "智能体的每次工具调用都会写入审计日志。", "reference": "Every agent tool call is recorded in the audit log."},
+        {"source": "评测集将准备一百个带标准答案的业务问题。", "reference": "The evaluation set will prepare one hundred business questions with reference answers."},
+        {"source": "我们要重点关注流式问答的首包响应延迟。", "reference": "We need to focus on first-token latency for streaming QA."},
+        {"source": "会后请后端同学输出向量索引选型对比文档。", "reference": "After the meeting, please have backend engineers draft a vector index comparison doc."}
+      ]
+    },
+    {
+      "id": "m05",
+      "title": "Security, RBAC & Multi-Tenancy Design",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Team isolation, Argon2 password hashing, JWT rotation, and audit logging.",
+      "glossary": [
+        {"source_term": "多租户", "target_term": "multi-tenancy", "priority": 200},
+        {"source_term": "访问令牌", "target_term": "access token", "priority": 180},
+        {"source_term": "越权测试", "target_term": "authorization bypass test", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "上线前必须完成多租户权限隔离改造。", "reference": "Before launch we must complete multi-tenancy permission isolation."},
+        {"source": "用户密码统一使用强哈希算法加密存储。", "reference": "User passwords are uniformly hashed with a strong hashing algorithm."},
+        {"source": "登录成功后签发短效访问令牌和可轮换刷新令牌。", "reference": "Upon login, a short-lived access token and a rotatable refresh token are issued."},
+        {"source": "团队内部分为所有者、管理员、编辑者和只读成员四类角色。", "reference": "Teams include four roles: owner, admin, editor, and viewer."},
+        {"source": "所有资产、任务和术语库查询都必须强制校验团队归属。", "reference": "All asset, job, and glossary queries must enforce team ownership checks."},
+        {"source": "只读成员只能查看和导出结果，不能修改段落文本。", "reference": "Viewers can only read and export results without editing segment text."},
+        {"source": "分享链接支持设置有效期并且可以随时撤销。", "reference": "Share links support expiration times and can be revoked at any time."},
+        {"source": "连续登录失败超过阈值将触发限流保护。", "reference": "Consecutive failed login attempts beyond the threshold trigger rate limiting."},
+        {"source": "持续集成流水线必须包含完整的越权测试套件。", "reference": "The CI pipeline must include a complete authorization bypass test suite."},
+        {"source": "敏感操作例如删除任务会记录操作人及来源地址。", "reference": "Sensitive actions such as deleting jobs log the actor and source address."},
+        {"source": "生产环境中严禁将任何密钥打印到标准输出日志。", "reference": "Printing any secrets to stdout logs in production is strictly forbidden."},
+        {"source": "下周安全小组会对全部接口做一次渗透复查。", "reference": "Next week the security team will perform a penetration review of all endpoints."}
+      ]
+    },
+    {
+      "id": "m06",
+      "title": "Frontend UX & Editor Interaction Review",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Reviewing browser playback sync, segment split/merge UX, and keyboard shortcuts.",
+      "glossary": [
+        {"source_term": "段落编辑器", "target_term": "segment editor", "priority": 200},
+        {"source_term": "版本历史", "target_term": "version history", "priority": 180},
+        {"source_term": "字幕预览", "target_term": "subtitle preview", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "新版任务详情页把媒体播放器和段落编辑器整合到了一起。", "reference": "The new job detail page integrates the media player with the segment editor."},
+        {"source": "用户在播放视频时可以直接看到实时滚动的字幕预览。", "reference": "Users can watch a live-scrolling subtitle preview while playing the video."},
+        {"source": "点击任意一条转写时间戳，播放器会立即跳转定位。", "reference": "Clicking any transcript timestamp immediately seeks the player to that position."},
+        {"source": "段落编辑器提供加减一百毫秒的时间微调按钮。", "reference": "The segment editor provides plus and minus 100ms timing nudge buttons."},
+        {"source": "在任意字符位置拖动滑块即可将一个长句拆分为两条。", "reference": "Dragging the slider to any character offset splits a long line into two."},
+        {"source": "勾选连续的多个片段可以一键合并为完整段落。", "reference": "Selecting consecutive segments allows one-click merging into a full cue."},
+        {"source": "支持使用快捷键撤销上一步编辑操作。", "reference": "Keyboard shortcuts are supported to undo the previous edit."},
+        {"source": "右侧面板提供版本历史列表，随时恢复任意里程碑快照。", "reference": "The panel provides a version history list to restore any milestone snapshot."},
+        {"source": "编辑文本时界面会实时校验字符宽度与行高上限。", "reference": "While editing text, the UI validates character width and line limits in real time."},
+        {"source": "修改说话人名称后会同步刷新全部分段和会议纪要。", "reference": "Renaming a speaker refreshes all segments and the meeting summary in sync."},
+        {"source": "深浅色主题在预览字幕黑底卡片上都保持了高对比度。", "reference": "Both light and dark themes maintain high contrast on the subtitle preview card."},
+        {"source": "移动端页面也做了换行适配，避免工具栏溢出。", "reference": "Mobile layouts also wrap cleanly to prevent toolbar overflow."}
+      ]
+    },
+    {
+      "id": "m07",
+      "title": "Customer Onboarding & Enterprise Glossary Setup",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Helping enterprise clients import CSV/XLSX glossaries with priority and NFKC normalization.",
+      "glossary": [
+        {"source_term": "全半角归一化", "target_term": "full-width/half-width normalization", "priority": 200},
+        {"source_term": "优先级", "target_term": "priority", "priority": 160},
+        {"source_term": "批量导入", "target_term": "bulk import", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "企业客户经常拥有上千条行业专有词汇。", "reference": "Enterprise clients often have thousands of domain-specific terms."},
+        {"source": "我们支持通过表格模板进行词条批量导入和导出。", "reference": "We support bulk import and export of terms via spreadsheet templates."},
+        {"source": "系统在入库前自动执行大小写和全半角归一化处理。", "reference": "The system automatically applies case folding and full-width/half-width normalization before storage."},
+        {"source": "这样可以防止全角字母导致的术语漏匹配。", "reference": "This prevents missed term matches caused by full-width characters."},
+        {"source": "当多个词条存在包含关系时，高优先级词条优先生效。", "reference": "When multiple terms overlap, higher priority terms take precedence."},
+        {"source": "每条术语还可以填写备注来说明使用语境。", "reference": "Each term can include notes to explain its usage context."},
+        {"source": "每次增删改词条都会自动递增术语库版本号。", "reference": "Every term addition, edit, or deletion increments the glossary version."},
+        {"source": "版本号变化后，翻译缓存会自动失效并使用新词表。", "reference": "When the version changes, translation cache entries invalidate and use the updated terms."},
+        {"source": "看板页面会统计各术语库的命中次数与违例分布。", "reference": "The dashboard reports hit counts and violation breakdowns per glossary."},
+        {"source": "客户管理员可以导出高频违例词条进行专项校正。", "reference": "Client admins can export frequently violated terms for targeted review."},
+        {"source": "导入时如果遇到空行会自动跳过并给出统计计数。", "reference": "Empty rows during import are automatically skipped and reported in the summary."},
+        {"source": "这套流程能帮助金融与医疗客户快速落地本地化。", "reference": "This workflow helps finance and healthcare clients adopt localization quickly."}
+      ]
+    },
+    {
+      "id": "m08",
+      "title": "ASR Accuracy & Diarization Calibration",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Evaluating faster-whisper VAD windowing, CPU int8 speed, and speaker clustering.",
+      "glossary": [
+        {"source_term": "字错率", "target_term": "word error rate", "priority": 200},
+        {"source_term": "静音检测", "target_term": "voice activity detection", "priority": 180},
+        {"source_term": "聚类阈值", "target_term": "clustering threshold", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "本周我们对三十分钟真实会议录音做了转写质量评估。", "reference": "This week we evaluated transcription quality on thirty minutes of real meeting audio."},
+        {"source": "在启用静音检测后，长段空白不再产生幻觉文本。", "reference": "After enabling voice activity detection, long silences no longer produce hallucinations."},
+        {"source": "我们需要确保改造后的系统不会劣化基线字错率。", "reference": "We must ensure the refactored system does not degrade the baseline word error rate."},
+        {"source": "对于背景噪音较大的录音，适当调整聚类阈值能减少误切。", "reference": "For noisy recordings, tuning the clustering threshold reduces over-segmentation."},
+        {"source": "如果说话人分离模块异常，任务仍会保留完整转写继续完成。", "reference": "If speaker separation fails, the job still keeps the transcript and completes."},
+        {"source": "十分钟视频从上传到完成词级时间戳耗时不到一分钟。", "reference": "A ten-minute video took under one minute from upload to word-level timestamps."},
+        {"source": "长音频按两分钟窗口切片并在静音处寻找断点。", "reference": "Long audio is sliced into two-minute windows with splits sought in quiet regions."},
+        {"source": "每个窗口提交后都会刷新进度并推送实时事件。", "reference": "Each window commit updates progress and emits a live event."},
+        {"source": "即使工作进程中途重启，也能从上一个已提交帧继续运行。", "reference": "Even if a worker restarts mid-run, it resumes from the last committed frame."},
+        {"source": "对于双语夹杂的发言，建议保留原始语种标签用于校对。", "reference": "For code-switched speech, keeping the source language tag aids proofreading."},
+        {"source": "后续我们计划接入云端语音识别接口作为大文件备选。", "reference": "Next we plan to add a cloud ASR provider as an option for large files."},
+        {"source": "今天下午会将最新评测脚本合并到主分支。", "reference": "This afternoon we will merge the latest evaluation script into main."}
+      ]
+    },
+    {
+      "id": "m09",
+      "title": "TTS Dubbing & Video Rendering Preview (P7)",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Early alignment checks between translated subtitle durations and TTS audio synthesis.",
+      "glossary": [
+        {"source_term": "语音合成", "target_term": "speech synthesis", "priority": 200},
+        {"source_term": "音画同步", "target_term": "audio-video sync", "priority": 190},
+        {"source_term": "字幕烧录", "target_term": "subtitle burn-in", "priority": 180}
+      ],
+      "sentences": [
+        {"source": "翻译字幕完成后，部分团队希望直接生成配音成片。", "reference": "Once translated subtitles are ready, some teams want to generate dubbed videos directly."},
+        {"source": "语音合成阶段会按段落生成配音并缓存音频片段。", "reference": "The speech synthesis stage generates dubbing per segment and caches audio clips."},
+        {"source": "如果合成配音超出字幕时长，需要自动压缩语速或精简译文。", "reference": "If synthesized audio exceeds the cue duration, speech rate is compressed or text shortened."},
+        {"source": "成片渲染时可以将原声调低并与配音轨混音。", "reference": "During rendering, the original audio can be ducked and mixed with the dubbing track."},
+        {"source": "同时支持硬编码字幕烧录和软字幕封装两种模式。", "reference": "Both hardcoded subtitle burn-in and soft subtitle muxing are supported."},
+        {"source": "验收标准要求音画同步误差不超过两百毫秒。", "reference": "Acceptance criteria require audio-video sync error within 200 milliseconds."},
+        {"source": "因此前面阶段的字幕起止时间准确性尤为关键。", "reference": "Therefore, accurate cue start and end times from earlier stages are crucial."},
+        {"source": "使用标准样式表导出的字幕可以直接传给渲染管线。", "reference": "Subtitles exported with standard style sheets can feed directly into the render pipeline."},
+        {"source": "对于技术教程视频，保留原声底部环境音会更自然。", "reference": "For technical tutorials, retaining subtle ambient original audio sounds more natural."},
+        {"source": "配音接口也将遵循统一的模型抽象层和用量统计。", "reference": "The TTS interface will also follow the unified provider abstraction and usage tracking."},
+        {"source": "当前我们先把双语字幕与术语质量打扎实。", "reference": "For now, we will solidify bilingual subtitle and glossary quality first."},
+        {"source": "下个月再启动配音合成的原型开发。", "reference": "Prototyping for dubbed synthesis will start next month."}
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "Production Deployment & Operations Readiness",
+      "source_lang": "zh",
+      "target_lang": "en",
+      "summary": "Docker Compose hardening, HTTPS reverse proxy, Prometheus metrics, and backup drills.",
+      "glossary": [
+        {"source_term": "反向代理", "target_term": "reverse proxy", "priority": 200},
+        {"source_term": "灾备演练", "target_term": "disaster recovery drill", "priority": 180},
+        {"source_term": "结构化日志", "target_term": "structured logging", "priority": 170}
+      ],
+      "sentences": [
+        {"source": "上线前我们需要完成生产环境编排与运维检查清单。", "reference": "Before go-live we need to complete the production orchestration and ops checklist."},
+        {"source": "所有外部流量通过配置了证书的反向代理接入。", "reference": "All external traffic enters through a TLS-configured reverse proxy."},
+        {"source": "大文件上传需要调高请求体上限与网关超时时间。", "reference": "Large file uploads require raising body size limits and gateway timeouts."},
+        {"source": "接口服务与工作进程全部输出 JSON 格式的结构化日志。", "reference": "Both API and worker processes emit JSON-formatted structured logging."},
+        {"source": "异常告警接入监控平台，方便第一时间定位失败原因。", "reference": "Exception alerts integrate with monitoring for rapid root-cause investigation."},
+        {"source": "每天凌晨自动执行数据库全量备份与对象存储同步。", "reference": "Automated full database backups and object storage sync run every night."},
+        {"source": "每季度至少组织一次完整的灾备演练验证恢复流程。", "reference": "A full disaster recovery drill is conducted at least quarterly to verify restoration."},
+        {"source": "所有环境变量与密钥只通过安全注入，不写入代码仓库。", "reference": "All environment variables and secrets are injected securely and never committed."},
+        {"source": "启动阶段会对必填配置进行校验，缺失时立即报错退出。", "reference": "Startup validates required config and fails fast if anything is missing."},
+        {"source": "对于临时文件和过期导出产物，定时任务会按生命周期清理。", "reference": "Scheduled tasks purge temporary files and expired exports according to TTL."},
+        {"source": "文档中心需要同步更新接口手册和部署运维指南。", "reference": "The docs center must stay updated with API manuals and deployment guides."},
+        {"source": "全体成员确认检查清单后，系统即可正式发布上线。", "reference": "Once the team signs off on the checklist, the system is ready for production launch."}
+      ]
+    }
+  ]
+}

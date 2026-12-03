@@ -1,0 +1,927 @@
+{
+  "id": "mediascribe-kb-eval-v2",
+  "sources": [
+    {
+      "id": "dawn",
+      "title": "曙光发布复盘",
+      "transcript": [
+        "曙光发布复盘确认，灰度窗口从周五下午三点开始。",
+        "客服公告由林清负责提交。",
+        "正式放量前要求完成两轮回归验证。",
+        "确认的快速回滚目标是十分钟以内。"
+      ]
+    },
+    {
+      "id": "cedar",
+      "title": "雪松存储会议",
+      "transcript": [
+        "雪松存储的冷备份写入青岛机房。",
+        "恢复演练由赵瑾主持。",
+        "离线快照最低保留二十八天。",
+        "第一批磁盘更换数量是六块。"
+      ]
+    },
+    {
+      "id": "aurora",
+      "title": "极光客户端例会",
+      "transcript": [
+        "极光客户端新首页先面向安卓用户开放。",
+        "应用商店截图由邵宇制作。",
+        "测试要求覆盖三种字体缩放等级。",
+        "现场回访安排在下周二。"
+      ]
+    },
+    {
+      "id": "compass",
+      "title": "罗盘字幕校对",
+      "transcript": [
+        "罗盘字幕定稿统一使用白色文字和黑色描边。",
+        "发布版译文约定先提交日语稿。",
+        "配音返修的联系人是许岚。",
+        "送审文件编号统一以 LC-09 开头。"
+      ]
+    },
+    {
+      "id": "orchid",
+      "title": "兰舟健康活动",
+      "transcript": [
+        "兰舟健康活动将签到台放在北门大厅。",
+        "急救演示安排在上午十一点。",
+        "饮用水由行政组领取。",
+        "每组运动挑战的人数上限是八人。"
+      ]
+    },
+    {
+      "id": "agate",
+      "title": "玛瑙结算对账",
+      "transcript": [
+        "玛瑙结算将异常入账明细保存到 reconciliation.csv。",
+        "对账差额的人工复核人员为秦雅。",
+        "退款样本选择最近十四天的订单。",
+        "检验失败后发送通知到财务值班群。"
+      ]
+    },
+    {
+      "id": "harbor",
+      "title": "海港物流排班",
+      "transcript": [
+        "海港物流的早班车停在七号车位。",
+        "入库交接统一使用橙色凭证。",
+        "临时叉车申请由余凯签字。",
+        "仓门校准在周三结束前完成。"
+      ]
+    },
+    {
+      "id": "beacon",
+      "title": "灯塔网站改版",
+      "transcript": [
+        "灯塔网站改版把下载入口放到导航的资源区。",
+        "搜索记录只保留七天。",
+        "新版无障碍检查由云凡负责。",
+        "网页的上线验收版本号为 2.6.1。"
+      ]
+    },
+    {
+      "id": "bamboo",
+      "title": "青竹桌面培训",
+      "transcript": [
+        "青竹桌面培训将录播清单放进共享盘培训资料目录。",
+        "答疑教室暂定教学楼四零三。",
+        "评分表的核对人是韩一。",
+        "学员练习分成三个独立模块。"
+      ]
+    },
+    {
+      "id": "meteor",
+      "title": "流星数据导入",
+      "transcript": [
+        "流星数据导入使用 UTF-8 编码。",
+        "单个批次的导入上限是五万行。",
+        "重复数据清单由孟然审阅。",
+        "升级前把连接池最大连接数设为二十。"
+      ]
+    },
+    {
+      "id": "sage",
+      "title": "雾松展示彩排",
+      "transcript": [
+        "雾松展示彩排把备用投影仪放在储物间东侧。",
+        "汇报人入场后先演示离线功能。",
+        "场务确认人是段晨。",
+        "试播用片总长为五分钟。"
+      ]
+    },
+    {
+      "id": "tide",
+      "title": "潮汐实验室安排",
+      "transcript": [
+        "潮汐实验室要求使用紫色标签区分对照组。",
+        "中期数据冻结时间为周一中午。",
+        "设备培训由邱桐组织。",
+        "报告最终版上传至 tide-final.pdf。"
+      ]
+    },
+    {
+      "id": "mosaic",
+      "title": "Mosaic content handoff",
+      "transcript": [
+        "The Mosaic approval contact for captions is Emma Bell.",
+        "Mosaic's handoff package uses the archive filename mosaic-bundle.zip.",
+        "The intended audience for the caption preview is internal reviewers.",
+        "The fallback preview is scheduled for Thursday at noon."
+      ]
+    },
+    {
+      "id": "spruce",
+      "title": "Spruce workspace migration",
+      "transcript": [
+        "The Spruce migration owner is Hazel Cook.",
+        "The staging data retention period is fourteen days.",
+        "For the overflow export, the operations group selected newline-delimited JSON.",
+        "The second backup metadata vault is located in Dublin."
+      ]
+    },
+    {
+      "id": "copper",
+      "title": "Copper audience rehearsal",
+      "transcript": [
+        "The Copper access check includes a backup reviewer named Leo Kim.",
+        "The rehearsal slot is Wednesday at 09:30.",
+        "The rehearsal call uses the Redwood room.",
+        "The survey response cutoff is two business days."
+      ]
+    },
+    {
+      "id": "linen",
+      "title": "Linen transcript provider review",
+      "transcript": [
+        "Linen enables automatic language detection only for the pilot.",
+        "Linen holds the primary test set in Geneva.",
+        "The reviewer for provider documentation is Naomi Reed.",
+        "The permitted fixture duration is ninety seconds."
+      ]
+    },
+    {
+      "id": "maple",
+      "title": "Maple volunteer coordination",
+      "transcript": [
+        "Maple schedules volunteer check-in at the south entrance.",
+        "The volunteer safety briefing starts at 08:15.",
+        "The printed visitor guide uses the yellow cover.",
+        "The media desk contact is Omar Price."
+      ]
+    },
+    {
+      "id": "marble",
+      "title": "Marble export formatting",
+      "transcript": [
+        "Marble exports use the Garamond typeface for summary headings.",
+        "The export filename suffix is _approved.",
+        "The style approval contact is Tessa Brooks.",
+        "The release checklist calls for four export samples."
+      ]
+    },
+    {
+      "id": "indigo",
+      "title": "Indigo equipment receipt",
+      "transcript": [
+        "Indigo assigned the equipment inventory to Noah Singh.",
+        "The equipment receipt reference is RC-28.",
+        "The clamp bin is stored in aisle three.",
+        "The service harness measurement limit is two meters."
+      ]
+    },
+    {
+      "id": "silver",
+      "title": "Silver research access review",
+      "transcript": [
+        "Silver provides external collaborators with Viewer access.",
+        "The sign-off document is called access-review.md.",
+        "The research coordinator on call is Imani Ross.",
+        "The recorded team demo is limited to fifteen minutes."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "曙光的灰度窗口几点开启？",
+      "expected": {
+        "source": "dawn",
+        "answer": "周五下午三点",
+        "evidence": "曙光发布复盘确认，灰度窗口从周五下午三点开始。"
+      }
+    },
+    {
+      "question": "曙光发布的客服公告交给了谁？",
+      "expected": {
+        "source": "dawn",
+        "answer": "林清",
+        "evidence": "客服公告由林清负责提交。"
+      }
+    },
+    {
+      "question": "曙光放量前要跑几轮回归验证？",
+      "expected": {
+        "source": "dawn",
+        "answer": "两轮",
+        "evidence": "正式放量前要求完成两轮回归验证。"
+      }
+    },
+    {
+      "question": "曙光的快速回滚目标多久？",
+      "expected": {
+        "source": "dawn",
+        "answer": "十分钟以内",
+        "evidence": "确认的快速回滚目标是十分钟以内。"
+      }
+    },
+    {
+      "question": "雪松冷备份放在哪座城市？",
+      "expected": {
+        "source": "cedar",
+        "answer": "青岛",
+        "evidence": "雪松存储的冷备份写入青岛机房。"
+      }
+    },
+    {
+      "question": "雪松的恢复演练谁主持？",
+      "expected": {
+        "source": "cedar",
+        "answer": "赵瑾",
+        "evidence": "恢复演练由赵瑾主持。"
+      }
+    },
+    {
+      "question": "雪松离线快照至少保留多久？",
+      "expected": {
+        "source": "cedar",
+        "answer": "二十八天",
+        "evidence": "离线快照最低保留二十八天。"
+      }
+    },
+    {
+      "question": "雪松第一批要换多少磁盘？",
+      "expected": {
+        "source": "cedar",
+        "answer": "六块",
+        "evidence": "第一批磁盘更换数量是六块。"
+      }
+    },
+    {
+      "question": "极光新首页优先开放给哪类用户？",
+      "expected": {
+        "source": "aurora",
+        "answer": "安卓用户",
+        "evidence": "极光客户端新首页先面向安卓用户开放。"
+      }
+    },
+    {
+      "question": "极光的应用商店截图由谁制作？",
+      "expected": {
+        "source": "aurora",
+        "answer": "邵宇",
+        "evidence": "应用商店截图由邵宇制作。"
+      }
+    },
+    {
+      "question": "极光需要覆盖几种字体缩放等级？",
+      "expected": {
+        "source": "aurora",
+        "answer": "三种",
+        "evidence": "测试要求覆盖三种字体缩放等级。"
+      }
+    },
+    {
+      "question": "极光现场回访定在什么时候？",
+      "expected": {
+        "source": "aurora",
+        "answer": "下周二",
+        "evidence": "现场回访安排在下周二。"
+      }
+    },
+    {
+      "question": "罗盘字幕的文字和描边配色是什么？",
+      "expected": {
+        "source": "compass",
+        "answer": "白色文字和黑色描边",
+        "evidence": "罗盘字幕定稿统一使用白色文字和黑色描边。"
+      }
+    },
+    {
+      "question": "罗盘发布版优先提交哪种译文？",
+      "expected": {
+        "source": "compass",
+        "answer": "日语稿",
+        "evidence": "发布版译文约定先提交日语稿。"
+      }
+    },
+    {
+      "question": "谁是罗盘配音返修的联系人？",
+      "expected": {
+        "source": "compass",
+        "answer": "许岚",
+        "evidence": "配音返修的联系人是许岚。"
+      }
+    },
+    {
+      "question": "罗盘送审文件的编号开头是什么？",
+      "expected": {
+        "source": "compass",
+        "answer": "LC-09",
+        "evidence": "送审文件编号统一以 LC-09 开头。"
+      }
+    },
+    {
+      "question": "兰舟的签到台摆在哪里？",
+      "expected": {
+        "source": "orchid",
+        "answer": "北门大厅",
+        "evidence": "兰舟健康活动将签到台放在北门大厅。"
+      }
+    },
+    {
+      "question": "兰舟的急救演示几点开始？",
+      "expected": {
+        "source": "orchid",
+        "answer": "上午十一点",
+        "evidence": "急救演示安排在上午十一点。"
+      }
+    },
+    {
+      "question": "兰舟饮用水由哪个组领取？",
+      "expected": {
+        "source": "orchid",
+        "answer": "行政组",
+        "evidence": "饮用水由行政组领取。"
+      }
+    },
+    {
+      "question": "兰舟运动挑战一组最多几人？",
+      "expected": {
+        "source": "orchid",
+        "answer": "八人",
+        "evidence": "每组运动挑战的人数上限是八人。"
+      }
+    },
+    {
+      "question": "玛瑙的异常入账保存在哪个文件？",
+      "expected": {
+        "source": "agate",
+        "answer": "reconciliation.csv",
+        "evidence": "玛瑙结算将异常入账明细保存到 reconciliation.csv。"
+      }
+    },
+    {
+      "question": "玛瑙的对账差额由谁复核？",
+      "expected": {
+        "source": "agate",
+        "answer": "秦雅",
+        "evidence": "对账差额的人工复核人员为秦雅。"
+      }
+    },
+    {
+      "question": "玛瑙退款样本选最近多少天？",
+      "expected": {
+        "source": "agate",
+        "answer": "十四天",
+        "evidence": "退款样本选择最近十四天的订单。"
+      }
+    },
+    {
+      "question": "玛瑙检验失败后通知发送到哪里？",
+      "expected": {
+        "source": "agate",
+        "answer": "财务值班群",
+        "evidence": "检验失败后发送通知到财务值班群。"
+      }
+    },
+    {
+      "question": "海港早班车停在哪个车位？",
+      "expected": {
+        "source": "harbor",
+        "answer": "七号车位",
+        "evidence": "海港物流的早班车停在七号车位。"
+      }
+    },
+    {
+      "question": "海港入库交接的凭证是什么颜色？",
+      "expected": {
+        "source": "harbor",
+        "answer": "橙色",
+        "evidence": "入库交接统一使用橙色凭证。"
+      }
+    },
+    {
+      "question": "海港的临时叉车申请谁签字？",
+      "expected": {
+        "source": "harbor",
+        "answer": "余凯",
+        "evidence": "临时叉车申请由余凯签字。"
+      }
+    },
+    {
+      "question": "海港仓门校准的完成时间是什么？",
+      "expected": {
+        "source": "harbor",
+        "answer": "周三结束前",
+        "evidence": "仓门校准在周三结束前完成。"
+      }
+    },
+    {
+      "question": "灯塔下载入口放到导航哪里？",
+      "expected": {
+        "source": "beacon",
+        "answer": "资源区",
+        "evidence": "灯塔网站改版把下载入口放到导航的资源区。"
+      }
+    },
+    {
+      "question": "灯塔搜索记录保留多久？",
+      "expected": {
+        "source": "beacon",
+        "answer": "七天",
+        "evidence": "搜索记录只保留七天。"
+      }
+    },
+    {
+      "question": "灯塔无障碍检查的负责人是？",
+      "expected": {
+        "source": "beacon",
+        "answer": "云凡",
+        "evidence": "新版无障碍检查由云凡负责。"
+      }
+    },
+    {
+      "question": "灯塔网页的上线验收版本号是什么？",
+      "expected": {
+        "source": "beacon",
+        "answer": "2.6.1",
+        "evidence": "网页的上线验收版本号为 2.6.1。"
+      }
+    },
+    {
+      "question": "青竹录播清单放在共享盘哪个目录？",
+      "expected": {
+        "source": "bamboo",
+        "answer": "培训资料目录",
+        "evidence": "青竹桌面培训将录播清单放进共享盘培训资料目录。"
+      }
+    },
+    {
+      "question": "青竹答疑教室定在哪里？",
+      "expected": {
+        "source": "bamboo",
+        "answer": "教学楼四零三",
+        "evidence": "答疑教室暂定教学楼四零三。"
+      }
+    },
+    {
+      "question": "青竹评分表由谁核对？",
+      "expected": {
+        "source": "bamboo",
+        "answer": "韩一",
+        "evidence": "评分表的核对人是韩一。"
+      }
+    },
+    {
+      "question": "青竹学员练习有几个模块？",
+      "expected": {
+        "source": "bamboo",
+        "answer": "三个",
+        "evidence": "学员练习分成三个独立模块。"
+      }
+    },
+    {
+      "question": "流星数据导入使用什么编码？",
+      "expected": {
+        "source": "meteor",
+        "answer": "UTF-8",
+        "evidence": "流星数据导入使用 UTF-8 编码。"
+      }
+    },
+    {
+      "question": "流星单个批次最多导入多少行？",
+      "expected": {
+        "source": "meteor",
+        "answer": "五万行",
+        "evidence": "单个批次的导入上限是五万行。"
+      }
+    },
+    {
+      "question": "流星重复数据清单由谁审阅？",
+      "expected": {
+        "source": "meteor",
+        "answer": "孟然",
+        "evidence": "重复数据清单由孟然审阅。"
+      }
+    },
+    {
+      "question": "流星升级前的连接池最大连接数是多少？",
+      "expected": {
+        "source": "meteor",
+        "answer": "二十",
+        "evidence": "升级前把连接池最大连接数设为二十。"
+      }
+    },
+    {
+      "question": "雾松备用投影仪放在什么位置？",
+      "expected": {
+        "source": "sage",
+        "answer": "储物间东侧",
+        "evidence": "雾松展示彩排把备用投影仪放在储物间东侧。"
+      }
+    },
+    {
+      "question": "雾松入场后优先演示什么？",
+      "expected": {
+        "source": "sage",
+        "answer": "离线功能",
+        "evidence": "汇报人入场后先演示离线功能。"
+      }
+    },
+    {
+      "question": "雾松的场务由谁确认？",
+      "expected": {
+        "source": "sage",
+        "answer": "段晨",
+        "evidence": "场务确认人是段晨。"
+      }
+    },
+    {
+      "question": "雾松试播用片时长是多少？",
+      "expected": {
+        "source": "sage",
+        "answer": "五分钟",
+        "evidence": "试播用片总长为五分钟。"
+      }
+    },
+    {
+      "question": "潮汐的对照组用什么颜色的标签？",
+      "expected": {
+        "source": "tide",
+        "answer": "紫色",
+        "evidence": "潮汐实验室要求使用紫色标签区分对照组。"
+      }
+    },
+    {
+      "question": "潮汐中期数据什么时候冻结？",
+      "expected": {
+        "source": "tide",
+        "answer": "周一中午",
+        "evidence": "中期数据冻结时间为周一中午。"
+      }
+    },
+    {
+      "question": "潮汐的设备培训由谁组织？",
+      "expected": {
+        "source": "tide",
+        "answer": "邱桐",
+        "evidence": "设备培训由邱桐组织。"
+      }
+    },
+    {
+      "question": "潮汐的报告最终版文件名是什么？",
+      "expected": {
+        "source": "tide",
+        "answer": "tide-final.pdf",
+        "evidence": "报告最终版上传至 tide-final.pdf。"
+      }
+    },
+    {
+      "question": "Who approves captions for Mosaic?",
+      "expected": {
+        "source": "mosaic",
+        "answer": "Emma Bell",
+        "evidence": "The Mosaic approval contact for captions is Emma Bell."
+      }
+    },
+    {
+      "question": "What archive filename was selected for the Mosaic handoff package?",
+      "expected": {
+        "source": "mosaic",
+        "answer": "mosaic-bundle.zip",
+        "evidence": "Mosaic's handoff package uses the archive filename mosaic-bundle.zip."
+      }
+    },
+    {
+      "question": "What is the intended audience for the Mosaic caption preview?",
+      "expected": {
+        "source": "mosaic",
+        "answer": "internal reviewers",
+        "evidence": "The intended audience for the caption preview is internal reviewers."
+      }
+    },
+    {
+      "question": "When is the Mosaic fallback preview scheduled?",
+      "expected": {
+        "source": "mosaic",
+        "answer": "Thursday at noon",
+        "evidence": "The fallback preview is scheduled for Thursday at noon."
+      }
+    },
+    {
+      "question": "Who is the Spruce migration owner?",
+      "expected": {
+        "source": "spruce",
+        "answer": "Hazel Cook",
+        "evidence": "The Spruce migration owner is Hazel Cook."
+      }
+    },
+    {
+      "question": "How long is the Spruce staging data retention period?",
+      "expected": {
+        "source": "spruce",
+        "answer": "fourteen days",
+        "evidence": "The staging data retention period is fourteen days."
+      }
+    },
+    {
+      "question": "What format was selected for the Spruce overflow export?",
+      "expected": {
+        "source": "spruce",
+        "answer": "newline-delimited JSON",
+        "evidence": "For the overflow export, the operations group selected newline-delimited JSON."
+      }
+    },
+    {
+      "question": "Where is the Spruce backup metadata vault located?",
+      "expected": {
+        "source": "spruce",
+        "answer": "Dublin",
+        "evidence": "The second backup metadata vault is located in Dublin."
+      }
+    },
+    {
+      "question": "Who is the Copper backup reviewer for the access check?",
+      "expected": {
+        "source": "copper",
+        "answer": "Leo Kim",
+        "evidence": "The Copper access check includes a backup reviewer named Leo Kim."
+      }
+    },
+    {
+      "question": "When is the rehearsal slot for Copper?",
+      "expected": {
+        "source": "copper",
+        "answer": "Wednesday at 09:30",
+        "evidence": "The rehearsal slot is Wednesday at 09:30."
+      }
+    },
+    {
+      "question": "Which room is used for the Copper rehearsal call?",
+      "expected": {
+        "source": "copper",
+        "answer": "Redwood room",
+        "evidence": "The rehearsal call uses the Redwood room."
+      }
+    },
+    {
+      "question": "What is the Copper survey response cutoff?",
+      "expected": {
+        "source": "copper",
+        "answer": "two business days",
+        "evidence": "The survey response cutoff is two business days."
+      }
+    },
+    {
+      "question": "When does Linen enable automatic language detection?",
+      "expected": {
+        "source": "linen",
+        "answer": "only for the pilot",
+        "evidence": "Linen enables automatic language detection only for the pilot."
+      }
+    },
+    {
+      "question": "Where is Linen's primary test set held?",
+      "expected": {
+        "source": "linen",
+        "answer": "Geneva",
+        "evidence": "Linen holds the primary test set in Geneva."
+      }
+    },
+    {
+      "question": "Who is Linen's reviewer for provider documentation?",
+      "expected": {
+        "source": "linen",
+        "answer": "Naomi Reed",
+        "evidence": "The reviewer for provider documentation is Naomi Reed."
+      }
+    },
+    {
+      "question": "What is the permitted duration of a Linen fixture?",
+      "expected": {
+        "source": "linen",
+        "answer": "ninety seconds",
+        "evidence": "The permitted fixture duration is ninety seconds."
+      }
+    },
+    {
+      "question": "Where is Maple volunteer check-in scheduled?",
+      "expected": {
+        "source": "maple",
+        "answer": "south entrance",
+        "evidence": "Maple schedules volunteer check-in at the south entrance."
+      }
+    },
+    {
+      "question": "When does Maple's volunteer safety briefing start?",
+      "expected": {
+        "source": "maple",
+        "answer": "08:15",
+        "evidence": "The volunteer safety briefing starts at 08:15."
+      }
+    },
+    {
+      "question": "What color cover does the Maple printed visitor guide use?",
+      "expected": {
+        "source": "maple",
+        "answer": "yellow",
+        "evidence": "The printed visitor guide uses the yellow cover."
+      }
+    },
+    {
+      "question": "Who is the Maple media desk contact?",
+      "expected": {
+        "source": "maple",
+        "answer": "Omar Price",
+        "evidence": "The media desk contact is Omar Price."
+      }
+    },
+    {
+      "question": "What typeface does Marble use for summary headings?",
+      "expected": {
+        "source": "marble",
+        "answer": "Garamond",
+        "evidence": "Marble exports use the Garamond typeface for summary headings."
+      }
+    },
+    {
+      "question": "What filename suffix is applied to a Marble export?",
+      "expected": {
+        "source": "marble",
+        "answer": "_approved",
+        "evidence": "The export filename suffix is _approved."
+      }
+    },
+    {
+      "question": "Who is the Marble style approval contact?",
+      "expected": {
+        "source": "marble",
+        "answer": "Tessa Brooks",
+        "evidence": "The style approval contact is Tessa Brooks."
+      }
+    },
+    {
+      "question": "How many export samples are on the Marble release checklist?",
+      "expected": {
+        "source": "marble",
+        "answer": "four",
+        "evidence": "The release checklist calls for four export samples."
+      }
+    },
+    {
+      "question": "Who was assigned the Indigo equipment inventory?",
+      "expected": {
+        "source": "indigo",
+        "answer": "Noah Singh",
+        "evidence": "Indigo assigned the equipment inventory to Noah Singh."
+      }
+    },
+    {
+      "question": "What is the Indigo equipment receipt reference?",
+      "expected": {
+        "source": "indigo",
+        "answer": "RC-28",
+        "evidence": "The equipment receipt reference is RC-28."
+      }
+    },
+    {
+      "question": "Where is the Indigo clamp bin stored?",
+      "expected": {
+        "source": "indigo",
+        "answer": "aisle three",
+        "evidence": "The clamp bin is stored in aisle three."
+      }
+    },
+    {
+      "question": "What is the Indigo service harness measurement limit?",
+      "expected": {
+        "source": "indigo",
+        "answer": "two meters",
+        "evidence": "The service harness measurement limit is two meters."
+      }
+    },
+    {
+      "question": "What access do Silver external collaborators receive?",
+      "expected": {
+        "source": "silver",
+        "answer": "Viewer",
+        "evidence": "Silver provides external collaborators with Viewer access."
+      }
+    },
+    {
+      "question": "What is the Silver sign-off document called?",
+      "expected": {
+        "source": "silver",
+        "answer": "access-review.md",
+        "evidence": "The sign-off document is called access-review.md."
+      }
+    },
+    {
+      "question": "Who is the Silver research coordinator on call?",
+      "expected": {
+        "source": "silver",
+        "answer": "Imani Ross",
+        "evidence": "The research coordinator on call is Imani Ross."
+      }
+    },
+    {
+      "question": "How long is the Silver recorded team demo?",
+      "expected": {
+        "source": "silver",
+        "answer": "fifteen minutes",
+        "evidence": "The recorded team demo is limited to fifteen minutes."
+      }
+    },
+    {
+      "question": "木星的大红斑最早在哪一年被观测到？",
+      "expected": null
+    },
+    {
+      "question": "世界上最深的海沟是哪一条？",
+      "expected": null
+    },
+    {
+      "question": "数据库中有没有苏门答腊犀牛的种群估计？",
+      "expected": null
+    },
+    {
+      "question": "火山喷发时喷出岩浆的化学比例是多少？",
+      "expected": null
+    },
+    {
+      "question": "What are the clinical trial results for the new influenza vaccine?",
+      "expected": null
+    },
+    {
+      "question": "How many seats are in the national parliament of Iceland?",
+      "expected": null
+    },
+    {
+      "question": "What was the height of the ancient Alexandria lighthouse?",
+      "expected": null
+    },
+    {
+      "question": "Which museum holds the original Ghent Altarpiece?",
+      "expected": null
+    },
+    {
+      "question": "曙光演练的赞助商合同金额是多少？",
+      "expected": null
+    },
+    {
+      "question": "雪松项目上线前的差旅预算是多少？",
+      "expected": null
+    },
+    {
+      "question": "极光官网的外部投资估值是多少？",
+      "expected": null
+    },
+    {
+      "question": "罗盘视频的拍摄场地租金是多少？",
+      "expected": null
+    },
+    {
+      "question": "兰舟活动的保险保单编号是多少？",
+      "expected": null
+    },
+    {
+      "question": "玛瑙团队的律师费用上限是多少？",
+      "expected": null
+    },
+    {
+      "question": "海港物流车辆的碳排放许可总额是多少？",
+      "expected": null
+    },
+    {
+      "question": "What is the project capitalization threshold for Mosaic?",
+      "expected": null
+    },
+    {
+      "question": "What is Spruce's annual employee compensation budget?",
+      "expected": null
+    },
+    {
+      "question": "What is the patent application number for Marble?",
+      "expected": null
+    },
+    {
+      "question": "What was Indigo's forecast wholesale margin?",
+      "expected": null
+    },
+    {
+      "question": "What is the approved catering budget for Silver?",
+      "expected": null
+    }
+  ]
+}

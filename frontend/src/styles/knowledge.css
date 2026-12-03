@@ -1,0 +1,37 @@
+.knowledge-page { max-width: 1160px; }
+.knowledge-heading {
+	display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap;
+	gap: 16px; padding-bottom: 18px;
+}
+.knowledge-heading h1 {
+	font: 650 clamp(2rem, 5vw, 3.5rem)/1 'Jost Variable', Jost, sans-serif;
+	letter-spacing: -.035em; margin: 0 0 7px;
+}
+.knowledge-heading p, .knowledge-index { color: var(--ws-muted); margin: 0; }
+.knowledge-index { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.knowledge-tabs { display: flex; gap: 18px; margin-bottom: 16px; border-bottom: 1px solid var(--ws-line); }
+.knowledge-tabs a { padding: 8px 1px; text-decoration: none; color: var(--ws-muted); }
+.knowledge-tabs a[aria-current] { color: var(--ws-ink); font-weight: 650; box-shadow: inset 0 -3px var(--ws-accent); }
+.knowledge-desk { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.knowledge-answer, .knowledge-sources { padding: clamp(14px, 3vw, 22px); }
+.knowledge-answer textarea {
+	resize: vertical; min-height: 85px; width: 100%; box-sizing: border-box;
+	font: inherit; color: var(--ws-ink); background: var(--ws-paper);
+	border: 1px solid var(--ws-line); border-radius: 8px; padding: 10px;
+}
+.knowledge-response { border-top: 1px solid var(--ws-line); margin-top: 16px; overflow-wrap: anywhere; }
+.knowledge-response h3 { font-size: 1.05rem; margin: 14px 0 8px; }
+.knowledge-response p { line-height: 1.65; white-space: pre-wrap; }
+.knowledge-mode { color: var(--ws-muted); font-size: .9rem; }
+.knowledge-sources li { border-top: 1px solid var(--ws-line); padding: 10px 0; overflow-wrap: anywhere; }
+.knowledge-sources small { display: block; color: var(--ws-muted); margin: 3px 0; font-variant-numeric: tabular-nums; }
+.knowledge-sources li p { margin: 6px 0 0; white-space: pre-wrap; line-height: 1.55; }
+.knowledge-actions .workspace-heading { align-items: end; margin-bottom: 8px; }
+.knowledge-actions .workspace-heading h2 { margin: 0; }
+.knowledge-dialog { color: var(--ws-ink); max-width: min(580px, calc(100vw - 32px)); }
+.knowledge-dialog::backdrop { background: #14211cc0; }
+.knowledge-dialog .workspace-actions { margin-top: 12px; }
+.knowledge-cited-row { scroll-margin-top: 18px; outline: 2px solid #36916a; outline-offset: 2px; }
+@media (max-width: 720px) {
+	.knowledge-desk { grid-template-columns: 1fr; }
+}
